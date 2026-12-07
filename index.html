@@ -71,7 +71,7 @@
 {"name":"Pineapple Cinnamon Punch","type":"mocktails","color":"Gold","flavor":"Fruity and gently spiced","alcohol":"No alcohol","glass":"300 ml rocks glass","ingredients":[{"text":"80 ml pineapple juice","keys":["pineapple juice"]},{"text":"60 ml orange juice","keys":["orange juice"]},{"text":"15 ml lemon juice","keys":["lemon juice"]},{"text":"a small pinch of cinnamon","keys":["cinnamon"]}],"method":"Shake the juices and cinnamon with ice. Fine-strain over fresh ice."},
 {"name":"Cranberry Cola Lemon Cooler","type":"mocktails","color":"Burgundy","flavor":"Tart with a cola finish","alcohol":"No alcohol","glass":"300 ml tall glass","ingredients":[{"text":"60 ml unsweetened cranberry juice","keys":["cranberry juice"]},{"text":"15 ml lemon juice","keys":["lemon juice"]},{"text":"100 ml chilled cola","keys":["cola"]}],"method":"Stir the juices over ice. Pour in the cola and stir gently."},
 {"name":"Pink Lemon Drop","type":"shots","color":"Pink","flavor":"Sweet and sour","alcohol":"25 ml vodka; noticeable taste","glass":"60 ml shot glass","ingredients":[{"text":"25 ml vodka","keys":["vodka"]},{"text":"10 ml lemon juice","keys":["lemon juice"]},{"text":"10 ml grenadine","keys":["grenadine"]}],"method":"Shake with ice and strain. Optional: sugar the rim."},
-{"name":"Blue Lagoon Shot","type":"shots","color":"Blue/turquoise","flavor":"Sweet, citrusy","alcohol":"20 ml vodka","glass":"60 ml shot glass","ingredients":[{"text":"20 ml vodka","keys":["vodka"]},{"text":"10 ml blue curaçao","keys":["blue curaçao"]},{"text":"15 ml lemon juice","keys":["lemon juice"]},{"text":"5 ml vanilla syrup","keys":["vanilla syrup"]}],"method":"Shake with ice and strain. Alcoholic blue curaçao adds alcohol."},
+{"name":"Blue Lagoon Shot","type":"shots","color":"Blue/turquoise","flavor":"Sweet, citrusy","alcohol":"20 ml vodka","glass":"60 ml shot glass","ingredients":[{"text":"20 ml vodka","keys":["vodka"]},{"text":"10 ml alcohol-free blue curaçao syrup","keys":["blue curaçao"]},{"text":"15 ml lemon juice","keys":["lemon juice"]},{"text":"5 ml vanilla syrup","keys":["vanilla syrup"]}],"method":"Shake with ice and strain."},
 {"name":"Pineapple Almond Sour","type":"shots","color":"Pale gold","flavor":"Lightly sweet and tart","alcohol":"30 ml vodka","glass":"60 ml shot glass","ingredients":[{"text":"30 ml vodka","keys":["vodka"]},{"text":"10 ml pineapple juice","keys":["pineapple juice"]},{"text":"5 ml lemon juice","keys":["lemon juice"]},{"text":"5 ml orgeat (almond syrup)","keys":["orgeat"]}],"method":"Shake with ice and strain into a shot glass."},
 {"name":"Cinnamon Orange Shot","type":"shots","color":"Amber-orange","flavor":"Lightly sweet","alcohol":"30 ml vodka","glass":"60 ml shot glass","ingredients":[{"text":"30 ml vodka","keys":["vodka"]},{"text":"15 ml orange juice","keys":["orange juice"]},{"text":"a small pinch of ground cinnamon","keys":["cinnamon"]}],"method":"Shake the vodka, juice and cinnamon with ice. Fine-strain into a shot glass."},
 {"name":"Ruby Citrus Shot","type":"shots","color":"Ruby red","flavor":"Tart","alcohol":"30 ml vodka","glass":"60 ml shot glass","ingredients":[{"text":"30 ml vodka","keys":["vodka"]},{"text":"10 ml unsweetened cranberry juice","keys":["cranberry juice"]},{"text":"5 ml orange juice","keys":["orange juice"]},{"text":"5 ml lemon juice","keys":["lemon juice"]}],"method":"Shake with ice and strain into a chilled shot glass."},
@@ -83,12 +83,12 @@
 <script>
 const recipes = JSON.parse(document.getElementById('recipe-data').textContent);
 const pantryGroups = {
-  Alcohol: ['vodka', 'blue curaçao'],
+  Alcohol: ['vodka'],
   Juices: ['pineapple juice', 'orange juice', 'cranberry juice', 'lemon juice'],
   Mixers: ['sprite', 'cola', 'still water', 'milk', 'almond milk'],
-  'Syrups and spices': ['grenadine', 'orgeat', 'peach syrup', 'strawberry syrup', 'peppermint syrup', 'vanilla syrup', 'chocolate syrup', 'cinnamon']
+  'Syrups and spices': ['blue curaçao', 'grenadine', 'orgeat', 'peach syrup', 'strawberry syrup', 'peppermint syrup', 'vanilla syrup', 'chocolate syrup', 'cinnamon']
 };
-const names = {sprite: 'Sprite', orgeat: 'Orgeat (almond syrup)', 'blue curaçao': 'Blue curaçao'};
+const names = {sprite: 'Sprite', orgeat: 'Orgeat (almond syrup)', 'blue curaçao': 'Blue curaçao syrup'};
 const display = key => names[key] || key[0].toUpperCase() + key.slice(1);
 const labels = {all: 'All', cocktails: 'Cocktails', mocktails: 'Mocktails', shots: 'Shots'};
 const singular = {cocktails: 'Cocktail', mocktails: 'Mocktail', shots: 'Shot'};
