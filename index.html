@@ -17,17 +17,64 @@
 @media(max-width:42rem){.hero{padding-bottom:1.5rem}.intro{align-items:flex-start;flex-direction:column;gap:1rem;padding-top:1.2rem}.intro h1{margin-bottom:.4rem}.meter{width:min(100%,18rem)}.workspace{grid-template-columns:minmax(0,1fr);padding-top:1rem}.pantry{padding:.9rem}.pantry-toggle{display:inline-block;margin-top:.5rem}.pantry-body.mobile-collapsed{display:none}.ingredient{min-height:2.3rem}.group{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8.5rem),1fr));gap:.1rem}.cards{grid-template-columns:minmax(0,1fr)}}
 
 .saved-filters{display:flex;align-items:center;flex-wrap:wrap;gap:.45rem;margin-bottom:1rem}.saved-filters-label{font-size:.9rem;font-weight:800;color:var(--muted);margin-right:.15rem}.card-actions{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.65rem}.save-drink{display:inline-flex;align-items:center;gap:.34rem;min-height:2.4rem}.save-drink[aria-pressed=true]{border-color:#a85878;background:#fce5ed;color:#742446}.save-drink[data-save=favorites][aria-pressed=true]{border-color:#b37b30;background:#fff0d2;color:#754717}.save-icon{font-size:1.05rem;line-height:1}
+
+.hero-nav{margin-left:auto;display:flex;gap:.8rem;flex-wrap:wrap}.hero-nav a{margin-left:0}
+.plan-panel{max-width:85rem;margin:1.2rem auto 0;padding:0 clamp(1rem,4.5vw,4rem);scroll-margin-top:1rem}
+.plan-disclosure{border:1px solid var(--line);border-radius:var(--card-radius);background:var(--white);padding:1rem}
+.plan-disclosure>summary{font:bold 1.65rem Georgia,serif;color:var(--plum);cursor:pointer}
+.plan-disclosure>p,.plan-output>p{color:var(--muted);margin:.55rem 0 1rem}
+.plan-options,.plan-submit{display:flex;gap:.85rem;flex-wrap:wrap;align-items:flex-end}.plan-options{margin:1rem 0}
+.plan-options>label{display:grid;gap:.25rem;font-weight:700}.plan-options>label.plan-check{display:flex;align-items:center;min-height:2.55rem;gap:.45rem}
+.plan-check input,.plan-quick input{accent-color:var(--plum);width:1rem;height:1rem;margin:0}
+.plan-options input[type=number],.plan-options select,.plan-amount{font:inherit;background:#fff;color:var(--ink);border:1px solid #bdaec0;border-radius:.5rem;padding:.38rem .45rem;min-height:2.55rem}
+.plan-options input[type=number]{width:7rem}
+.plan-stock{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,23rem),1fr));gap:.75rem;align-items:start}
+.plan-group{margin:0;padding:.45rem .65rem .65rem;border:1px solid var(--line);border-radius:.65rem;min-width:0}
+.plan-group legend{font-weight:800;padding:0 .3rem;color:var(--plum)}
+.plan-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(4.5rem,5.5rem) auto auto;align-items:center;gap:.5rem;padding:.32rem 0;border-top:1px solid var(--line)}
+.plan-row:first-of-type{border-top:0}.plan-amount{min-width:0;width:100%}
+.plan-quick{display:flex;align-items:center;gap:.22rem;font-size:.875rem;color:var(--muted);min-height:2.5rem;cursor:pointer}
+.plan-submit{margin-top:1rem}.plan-primary{background:var(--plum);border:1px solid var(--plum);color:#fff;font-weight:800;border-radius:.55rem;min-height:2.6rem;padding:.4rem .85rem}
+.plan-primary:hover{background:#62366f}.plan-output{margin-top:1rem;border-top:1px solid var(--line);padding-top:.8rem}
+.plan-output h3{font-family:Georgia,serif;margin:0;color:var(--plum);font-size:1.45rem}
+.plan-batch{border:1px solid var(--line);border-radius:.55rem;padding:.45rem .65rem;margin:.45rem 0}
+.plan-batch summary,.plan-inventory summary{font-weight:800;color:var(--plum);cursor:pointer}
+.plan-batch ul,.plan-inventory ul{margin:.48rem 0;padding-left:1.3rem}.plan-batch p{margin:.35rem 0}.plan-inventory{margin-top:.9rem}
+@media(max-width:28rem){.plan-row{grid-template-columns:minmax(0,1fr) auto auto}.plan-row>label:first-child{grid-column:1/-1}}
+
 </style>
 </head>
 <body>
 <a href="#drinks" class="skip">Skip to drinks</a>
 <header class="hero"><div class="hero-inner">
-  <div class="topline"><span class="mark" aria-hidden="true">✦</span> Drink Picker <a href="#pantry">Ingredients</a></div>
+  <div class="topline"><span class="mark" aria-hidden="true">✦</span> Drink Picker <nav class="hero-nav" aria-label="Page sections"><a href="#pantry">Ingredients</a><a href="#drink-plan" id="plan-link">Drink Plan</a></nav></div>
   <div class="intro"><div><h1>What can I make?</h1><p>Check what you have and find a drink you can mix right now.</p></div>
     <div class="meter"><b id="readyCount">0 / 56</b><span>ready to make</span><progress id="readyProgress" max="56" value="0" aria-label="Recipes ready to make"></progress></div>
   </div>
 </div></header>
-<main class="workspace">
+<main>
+<section class="plan-panel" id="drink-plan" aria-labelledby="plan-title">
+  <details class="plan-disclosure" id="plan-disclosure">
+    <summary id="plan-title">Drink Plan</summary>
+    <p>Enter how much you have in ml. Use Zero for anything you’re out of and Unlimited for anything you have plenty of.</p>
+    <form id="plan-form">
+      <div class="plan-options">
+        <label>Target servings <input id="plan-target" type="number" min="1" max="500" step="1" value="20" required></label>
+        <label>Alcohol <select id="plan-alcohol"><option value="none">Alcohol-free only</option><option value="both">Mix alcoholic and alcohol-free</option><option value="only">Alcoholic only</option></select></label>
+        <label class="plan-check"><input id="plan-shots" type="checkbox"> Include shots</label>
+      </div>
+      <div class="plan-stock" id="plan-stock"></div>
+      <div class="plan-submit"><button class="plan-primary" type="submit">Generate plan</button><button class="quiet" id="plan-reset" type="button">Set all to zero</button></div>
+    </form>
+    <div class="plan-output" id="plan-output" hidden>
+      <h3 id="plan-result-title" tabindex="-1">Your drink plan</h3>
+      <p id="plan-summary"></p>
+      <div id="plan-batches"></div>
+      <details id="plan-inventory" class="plan-inventory"><summary>Ingredients used and left</summary><div id="plan-totals"></div></details>
+    </div>
+  </details>
+</section>
+<div class="workspace">
   <aside class="pantry" id="pantry" aria-labelledby="pantryTitle">
     <h2 id="pantryTitle">Your ingredients</h2><p id="ingredientCount">0 selected</p>
     <button class="quiet pantry-toggle" type="button" aria-controls="pantryBody" aria-expanded="true">Hide ingredients</button>
@@ -51,6 +98,7 @@
     <div class="cards" id="cards"></div>
     <noscript><p>Please enable JavaScript to use the ingredient picker.</p></noscript>
   </section>
+</div>
 </main>
 <script id="recipe-data" type="application/json">
 [
@@ -317,6 +365,184 @@ toggle.addEventListener('click', () => {
   toggle.textContent = collapsed ? 'Show ingredients' : 'Hide ingredients';
 });
 update();
+function composePlan(candidates, stock, target, balanceAlcohol) {
+  // Compare several greedy strategies so early choices do not depend on one fixed recipe order.
+  const strategies = [[2,1,0],[0,1,0],[.3,.3,1],[.6,1,0],[1.2,2,.2],[.15,.25,2]];
+  function tryStrategy([variety, scarcity, volume], run) {
+    const left = new Map(stock);
+    const servings = new Map();
+    const tally = [0,0];
+    let total = 0;
+    while (total < target) {
+      let best, score = Infinity;
+      for (const [index, drink] of candidates.entries()) {
+        let pressure = 0, used = 0, fits = true;
+        for (const [key, required] of drink.amounts) {
+          const remaining = left.get(key);
+          if (required > remaining) { fits = false; break; }
+          if (Number.isFinite(remaining)) { pressure += required / remaining; used += required; }
+        }
+        if (!fits) continue;
+        const preference = balanceAlcohol && tally[+drink.alcoholic] > tally[+!drink.alcoholic] ? 10000 : 0;
+        const rotation = ((index + run * 7) % candidates.length) / candidates.length;
+        const priority = preference + variety * (servings.get(drink) || 0) + scarcity * pressure + volume * used / 10000 + .01 * rotation;
+        if (priority < score) { score = priority; best = drink; }
+      }
+      if (!best) break;
+      servings.set(best, (servings.get(best) || 0) + 1);
+      tally[+best.alcoholic]++;
+      total++;
+      for (const [key, required] of best.amounts) left.set(key, left.get(key) - required);
+    }
+    return {left, servings, tally, total};
+  }
+  return strategies.map(tryStrategy).sort((a,b) => b.total-a.total
+    || (balanceAlcohol ? Math.min(...b.tally)-Math.min(...a.tally) : 0)
+    || b.servings.size-a.servings.size)[0];
+}
+function plannerRecipes(recipes, ingredientKeys, alcoholKeys) {
+  return recipes.flatMap(recipe => {
+    const amounts = new Map();
+    for (const ingredient of recipe.ingredients) {
+      const quantity = ingredient.text.match(/^(\d+(?:\.\d+)?) ml\b/);
+      const key = ingredient.keys[0];
+      if (!quantity || ingredient.keys.length !== 1 || !ingredientKeys.has(key)) return [];
+      amounts.set(key, (amounts.get(key) || 0) + Math.round(Number(quantity[1]) * 100));
+    }
+    const base = {name: recipe.name, type: recipe.type, amounts,
+      alcoholic: [...amounts.keys()].some(key => alcoholKeys.has(key)),
+      method: recipe.method.split(' For the adult version,')[0]};
+    if (!recipe.variant) return [base];
+    const replace = recipe.variant.substitute;
+    const vodkaIngredient = recipe.variant.ingredients.find(i => i.keys.includes('vodka'));
+    const amount = Math.round(Number(vodkaIngredient?.text.match(/^(\d+(?:\.\d+)?) ml\b/)?.[1]) * 100);
+    if (!(amount > 0) || (amounts.get(replace) || 0) < amount) return [base];
+    const adult = new Map(amounts);
+    const remaining = adult.get(replace) - amount;
+    if (remaining) adult.set(replace, remaining); else adult.delete(replace);
+    adult.set('vodka', (adult.get('vodka') || 0) + amount);
+    const method = replace === 'orange juice' && !remaining && recipe.name === 'Cranberry Almond Mini'
+      ? 'Shake the ingredients with ice, then strain.' : base.method;
+    return [base, {...base, name: `${recipe.name} (vodka version)`, alcoholic: true, amounts: adult, method}];
+  });
+}
+function installPlanner() {
+  const storageKey = 'drink-picker-plan-v1';
+  const maxMl = 1000000;
+  const groupEntries = [
+    ['Juices', pantryGroups.Juices], ['Mixers', pantryGroups.Mixers],
+    ['Syrups', pantryGroups['Syrups and spices']], ['Alcohol', pantryGroups.Alcohol]
+  ];
+  const form = get('plan-form'), target = get('plan-target'), alcohol = get('plan-alcohol'), shots = get('plan-shots');
+  const stockFields = new Map();
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(storageKey)) || {}; } catch {}
+  if (Number.isInteger(saved.target) && saved.target >= 1 && saved.target <= 500) target.value = saved.target;
+  if (['none','both','only'].includes(saved.alcohol)) alcohol.value = saved.alcohol;
+  shots.checked = saved.shots === true;
+
+  function setAmount(field, choice) {
+    field.unlimited.checked = choice === 'unlimited';
+    field.zero.checked = choice === 0;
+    field.amount.placeholder = field.unlimited.checked ? '∞' : '0';
+    field.amount.value = field.unlimited.checked ? '' : String(choice);
+  }
+  for (const [group, keys] of groupEntries) {
+    const fieldset = node('fieldset', 'plan-group');
+    fieldset.append(node('legend','',group));
+    for (const key of keys) {
+      const name = display(key);
+      const row = node('div','plan-row');
+      const label = node('label','',name);
+      const amount = node('input','plan-amount');
+      amount.type = 'number'; amount.inputMode = 'decimal'; amount.min = '0'; amount.max = String(maxMl); amount.step = '0.01';
+      amount.id = `plan-amount-${stockFields.size}`;
+      amount.setAttribute('aria-label',`${name} in ml`);
+      label.htmlFor = amount.id;
+      function quick(text) {
+        const wrapper = node('label','plan-quick');
+        const box = node('input');
+        box.type = 'checkbox';
+        box.setAttribute('aria-label',`${name}: ${text}`);
+        wrapper.append(box,node('span','',text));
+        return [wrapper,box];
+      }
+      const [zeroLabel,zero] = quick('Zero');
+      const [unlimitedLabel,unlimited] = quick('Unlimited');
+      const field = {amount,zero,unlimited};
+      const value = saved.stock?.[key];
+      setAmount(field,value === 'unlimited' || (Number.isFinite(value) && value >= 0 && value <= maxMl) ? value : 0);
+      amount.addEventListener('input', () => {
+        unlimited.checked = false;
+        amount.placeholder = '0';
+        zero.checked = !amount.validity.badInput && Number(amount.value) === 0;
+      });
+      zero.addEventListener('change', () => {
+        if (zero.checked) setAmount(field,0);
+        else if (Number(amount.value) === 0) { zero.checked = true; amount.focus(); amount.select(); }
+      });
+      unlimited.addEventListener('change', () => setAmount(field,unlimited.checked ? 'unlimited' : 0));
+      row.append(label,amount,zeroLabel,unlimitedLabel);
+      fieldset.append(row);
+      stockFields.set(key,field);
+    }
+    get('plan-stock').append(fieldset);
+  }
+  const options = plannerRecipes(recipes,new Set(stockFields.keys()),new Set(pantryGroups.Alcohol));
+  const readStock = () => Object.fromEntries([...stockFields].map(([key,field]) => [key,field.unlimited.checked ? 'unlimited' : Number(field.amount.value)]));
+  const ml = amount => `${(amount / 100).toLocaleString('en',{maximumFractionDigits:2})} ml`;
+  function save() {
+    try { localStorage.setItem(storageKey,JSON.stringify({stock:readStock(),target:Number(target.value),alcohol:alcohol.value,shots:shots.checked})); } catch {}
+    get('plan-output').hidden = true;
+  }
+  form.addEventListener('input',save);
+  form.addEventListener('change',save);
+  get('plan-reset').addEventListener('click',() => {
+    for (const field of stockFields.values()) setAmount(field,0);
+    save();
+  });
+  get('plan-link').addEventListener('click',() => { get('plan-disclosure').open = true; });
+  if (location.hash === '#drink-plan') get('plan-disclosure').open = true;
+  form.addEventListener('submit',event => {
+    event.preventDefault();
+    const supplies = new Map(Object.entries(readStock()).map(([key,value]) => [key,value === 'unlimited' ? Infinity : Math.round(value * 100)]));
+    const candidates = options.filter(drink => (shots.checked || drink.type !== 'shots')
+      && (alcohol.value === 'both' || drink.alcoholic === (alcohol.value === 'only')));
+    const goal = Number(target.value);
+    const plan = composePlan(candidates,supplies,goal,alcohol.value === 'both');
+    const batches = get('plan-batches'), totals = get('plan-totals'), inventory = get('plan-inventory');
+    batches.replaceChildren(); totals.replaceChildren();
+    inventory.hidden = plan.total === 0;
+    const summary = `${plan.total} of ${goal} requested servings · ${plan.tally[0]} alcohol-free · ${plan.tally[1]} alcoholic`;
+    get('plan-summary').textContent = plan.total === 0
+      ? 'No complete recipe fits your stock and filters. Add ingredients or change the drink options.'
+      : plan.total < goal ? `${summary}. Add stock or change the options to try a larger plan.` : summary;
+    const used = new Map();
+    for (const [drink,count] of plan.servings) {
+      const batch = node('details','plan-batch');
+      const list = node('ul');
+      for (const [key,amount] of drink.amounts) {
+        list.append(node('li','',`${display(key)} — ${ml(amount * count)}`));
+        used.set(key,(used.get(key) || 0) + amount * count);
+      }
+      batch.append(node('summary','',`${count} × ${drink.name} · ${drink.alcoholic ? 'Alcoholic' : 'Alcohol-free'}`),
+        node('p','','Total for this batch'),list,node('p','',drink.method + (count > 1 ? ' Follow these steps for each serving.' : '')));
+      batches.append(batch);
+    }
+    if (plan.total) {
+      const list = node('ul');
+      for (const [key,initial] of supplies) {
+        if (initial === 0) continue;
+        const remaining = plan.left.get(key);
+        list.append(node('li','',`${display(key)} — ${ml(used.get(key) || 0)} used, ${Number.isFinite(remaining) ? ml(remaining) + ' left' : 'unlimited'}`));
+      }
+      totals.append(list);
+    }
+    get('plan-output').hidden = false;
+    get('plan-result-title').focus();
+  });
+}
+installPlanner();
 </script>
 </body>
 </html>
