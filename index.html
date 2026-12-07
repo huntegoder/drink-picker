@@ -15,6 +15,8 @@
 @media(max-width:70rem){.workspace{grid-template-columns:minmax(13rem,16rem) minmax(0,1fr)}}
 @media(max-width:54rem){.cards{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:42rem){.hero{padding-bottom:1.5rem}.intro{align-items:flex-start;flex-direction:column;gap:1rem;padding-top:1.2rem}.intro h1{margin-bottom:.4rem}.meter{width:min(100%,18rem)}.workspace{grid-template-columns:minmax(0,1fr);padding-top:1rem}.pantry{padding:.9rem}.pantry-toggle{display:inline-block;margin-top:.5rem}.pantry-body.mobile-collapsed{display:none}.ingredient{min-height:2.3rem}.group{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8.5rem),1fr));gap:.1rem}.cards{grid-template-columns:minmax(0,1fr)}}
+
+.saved-filters{display:flex;align-items:center;flex-wrap:wrap;gap:.45rem;margin-bottom:1rem}.saved-filters-label{font-size:.9rem;font-weight:800;color:var(--muted);margin-right:.15rem}.card-actions{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.65rem}.save-drink{display:inline-flex;align-items:center;gap:.34rem;min-height:2.4rem}.save-drink[aria-pressed=true]{border-color:#a85878;background:#fce5ed;color:#742446}.save-drink[data-save=favorites][aria-pressed=true]{border-color:#b37b30;background:#fff0d2;color:#754717}.save-icon{font-size:1.05rem;line-height:1}
 </style>
 </head>
 <body>
@@ -22,7 +24,7 @@
 <header class="hero"><div class="hero-inner">
   <div class="topline"><span class="mark" aria-hidden="true">✦</span> Drink Picker <a href="#pantry">Ingredients</a></div>
   <div class="intro"><div><h1>What can I make?</h1><p>Check what you have and find a drink you can mix right now.</p></div>
-    <div class="meter"><b id="readyCount">0 / 27</b><span>ready to make</span><progress id="readyProgress" max="27" value="0" aria-label="Recipes ready to make"></progress></div>
+    <div class="meter"><b id="readyCount">0 / 56</b><span>ready to make</span><progress id="readyProgress" max="56" value="0" aria-label="Recipes ready to make"></progress></div>
   </div>
 </div></header>
 <main class="workspace">
@@ -39,7 +41,13 @@
       <div class="mode" role="group" aria-label="Show unavailable drinks"><button class="mode-button" type="button" data-mode="dim" aria-pressed="true">Dim missing</button><button class="mode-button" type="button" data-mode="hide" aria-pressed="false">Makeable only</button></div>
     </div>
     <div class="tabs" role="group" aria-label="Drink category" id="categories"></div>
-    <p class="empty" id="empty" hidden>No drinks match this view. Select more ingredients or switch to Dim missing to see what you need.</p>
+    <div class="saved-filters" role="group" aria-label="Saved drinks filter">
+      <span class="saved-filters-label">Show</span>
+      <button class="tab" type="button" data-saved-view="all" aria-pressed="true">All drinks</button>
+      <button class="tab" type="button" data-saved-view="liked" aria-pressed="false">Liked only</button>
+      <button class="tab" type="button" data-saved-view="favorites" aria-pressed="false">Favorites only</button>
+    </div>
+    <p class="empty" id="empty" hidden></p>
     <div class="cards" id="cards"></div>
     <noscript><p>Please enable JavaScript to use the ingredient picker.</p></noscript>
   </section>
@@ -54,6 +62,16 @@
 {"name":"Strawberry Lemon Rocks","type":"cocktails","color":"Rose pink","flavor":"Sweet-tart","alcohol":"15 ml vodka, about 4% ABV","glass":"250 ml rocks glass","ingredients":[{"text":"15 ml vodka","keys":["vodka"]},{"text":"15 ml strawberry syrup","keys":["strawberry syrup"]},{"text":"20 ml lemon juice","keys":["lemon juice"]},{"text":"40 ml cold still water","keys":["still water"]},{"text":"60 ml Sprite","keys":["sprite"]}],"method":"Stir the vodka, syrup, lemon juice and water over ice. Finish with Sprite."},
 {"name":"Pomegranate Pineapple Spritz","type":"cocktails","color":"Deep coral","flavor":"Tart and tropical","alcohol":"15 ml vodka, about 3% ABV","glass":"350 ml tall glass","ingredients":[{"text":"15 ml vodka","keys":["vodka"]},{"text":"80 ml pomegranate juice","keys":["pomegranate juice"]},{"text":"40 ml pineapple juice","keys":["pineapple juice"]},{"text":"60 ml Sprite","keys":["sprite"]}],"method":"Pour the vodka and juices over ice. Top with Sprite and stir gently."},
 {"name":"Grapefruit Vodka Tonic","type":"cocktails","color":"Pale pink","flavor":"Tart and lightly bitter","alcohol":"15 ml vodka, about 3% ABV","glass":"350 ml tall glass","ingredients":[{"text":"15 ml vodka","keys":["vodka"]},{"text":"60 ml grapefruit juice","keys":["grapefruit juice"]},{"text":"10 ml simple syrup","keys":["simple syrup"]},{"text":"100 ml tonic water","keys":["tonic water"]}],"method":"Stir the vodka, juice and syrup over ice. Top with tonic water."},
+{"name":"Cherry Cola Collins","type":"cocktails","color":"Burgundy","flavor":"Cherry and cola with a tart finish","alcohol":"30 ml vodka","glass":"350 ml tall glass","ingredients":[{"text":"30 ml vodka","keys":["vodka"]},{"text":"60 ml cherry juice","keys":["cherry juice"]},{"text":"15 ml lemon juice","keys":["lemon juice"]},{"text":"80 ml cola","keys":["cola"]}],"method":"Stir the vodka and remaining ingredients over ice. Top with cola and stir gently."},
+{"name":"Blue Pineapple Highball","type":"cocktails","color":"Turquoise","flavor":"Tropical and citrusy","alcohol":"30 ml vodka","glass":"350 ml tall glass","ingredients":[{"text":"30 ml vodka","keys":["vodka"]},{"text":"60 ml pineapple juice","keys":["pineapple juice"]},{"text":"10 ml alcohol-free blue curaçao syrup","keys":["blue curaçao"]},{"text":"15 ml lemon juice","keys":["lemon juice"]},{"text":"75 ml Sprite","keys":["sprite"]}],"method":"Stir the vodka and remaining ingredients over ice. Top with Sprite and stir gently."},
+{"name":"Peach Fanta Highball","type":"cocktails","color":"Bright orange","flavor":"Orange soda with a soft peach finish","alcohol":"30 ml vodka","glass":"350 ml tall glass","ingredients":[{"text":"30 ml vodka","keys":["vodka"]},{"text":"40 ml orange juice","keys":["orange juice"]},{"text":"10 ml peach syrup","keys":["peach syrup"]},{"text":"10 ml lemon juice","keys":["lemon juice"]},{"text":"100 ml orange Fanta","keys":["fanta"]}],"method":"Stir the vodka and remaining ingredients over ice. Top with orange Fanta and stir gently."},
+{"name":"Pomegranate Raspberry Rocks","type":"cocktails","color":"Ruby red","flavor":"Tart pomegranate with raspberry","alcohol":"40 ml vodka","glass":"250 ml rocks glass","ingredients":[{"text":"40 ml vodka","keys":["vodka"]},{"text":"70 ml pomegranate juice","keys":["pomegranate juice"]},{"text":"15 ml lemon juice","keys":["lemon juice"]},{"text":"10 ml raspberry syrup","keys":["raspberry syrup"]}],"method":"Shake with ice and strain over fresh ice."},
+{"name":"Grapefruit Almond Sour","type":"cocktails","color":"Pale pink","flavor":"Bright, tart and gently nutty","alcohol":"35 ml vodka","glass":"250 ml rocks glass","ingredients":[{"text":"35 ml vodka","keys":["vodka"]},{"text":"65 ml grapefruit juice","keys":["grapefruit juice"]},{"text":"10 ml lemon juice","keys":["lemon juice"]},{"text":"10 ml orgeat (almond syrup)","keys":["orgeat"]}],"method":"Shake with ice and strain over fresh ice."},
+{"name":"Peppermint Pineapple Spritz","type":"cocktails","color":"Pale gold","flavor":"Pineapple with a cool mint finish","alcohol":"15 ml vodka, about 3% ABV","glass":"350 ml tall glass","ingredients":[{"text":"15 ml vodka","keys":["vodka"]},{"text":"75 ml pineapple juice","keys":["pineapple juice"]},{"text":"2 ml peppermint syrup","keys":["peppermint syrup"]},{"text":"15 ml lemon juice","keys":["lemon juice"]},{"text":"85 ml Sprite","keys":["sprite"]}],"method":"Stir the vodka and remaining ingredients over ice. Top with Sprite and stir gently."},
+{"name":"Strawberry Grapefruit Highball","type":"cocktails","color":"Deep pink","flavor":"Sweet-tart with a bitter edge","alcohol":"30 ml vodka","glass":"350 ml tall glass","ingredients":[{"text":"30 ml vodka","keys":["vodka"]},{"text":"65 ml grapefruit juice","keys":["grapefruit juice"]},{"text":"10 ml strawberry syrup","keys":["strawberry syrup"]},{"text":"90 ml tonic water","keys":["tonic water"]}],"method":"Stir the vodka and remaining ingredients over ice. Top with tonic water and stir gently."},
+{"name":"Peach Cranberry Tonic","type":"cocktails","color":"Rose pink","flavor":"Tart cranberry and gently sweet peach","alcohol":"15 ml vodka, about 3% ABV","glass":"350 ml tall glass","ingredients":[{"text":"15 ml vodka","keys":["vodka"]},{"text":"70 ml cranberry juice","keys":["cranberry juice"]},{"text":"10 ml peach syrup","keys":["peach syrup"]},{"text":"90 ml tonic water","keys":["tonic water"]}],"method":"Stir the vodka and remaining ingredients over ice. Top with tonic water and stir gently."},
+{"name":"Vanilla Cherry Sour","type":"cocktails","color":"Dark red","flavor":"Tart cherry softened by vanilla","alcohol":"35 ml vodka","glass":"250 ml rocks glass","ingredients":[{"text":"35 ml vodka","keys":["vodka"]},{"text":"65 ml cherry juice","keys":["cherry juice"]},{"text":"15 ml lemon juice","keys":["lemon juice"]},{"text":"5 ml vanilla syrup","keys":["vanilla syrup"]}],"method":"Shake with ice and strain over fresh ice."},
+{"name":"Orange Raspberry Tonic","type":"cocktails","color":"Coral orange","flavor":"Citrusy, berry-forward and lightly bitter","alcohol":"15 ml vodka, about 3% ABV","glass":"350 ml tall glass","ingredients":[{"text":"15 ml vodka","keys":["vodka"]},{"text":"60 ml orange juice","keys":["orange juice"]},{"text":"10 ml raspberry syrup","keys":["raspberry syrup"]},{"text":"10 ml lemon juice","keys":["lemon juice"]},{"text":"90 ml tonic water","keys":["tonic water"]}],"method":"Stir the vodka and remaining ingredients over ice. Top with tonic water and stir gently."},
 {"name":"Virgin Pineapple Sunset","type":"mocktails","color":"Orange/red","flavor":"Sweet","alcohol":"None","glass":"350–400 ml tall","ingredients":[{"text":"100 ml pineapple juice","keys":["pineapple juice"]},{"text":"60 ml orange juice","keys":["orange juice"]},{"text":"15 ml lemon juice","keys":["lemon juice"]},{"text":"10 ml grenadine","keys":["grenadine"]},{"text":"50 ml Sprite","keys":["sprite"]}],"method":"Mix juices and lemon over ice. Add Sprite, then grenadine."},
 {"name":"Peach Pineapple Cooler","type":"mocktails","color":"Golden yellow","flavor":"Sweet and tropical","alcohol":"No alcohol","glass":"350 ml tall glass","ingredients":[{"text":"90 ml pineapple juice","keys":["pineapple juice"]},{"text":"10 ml peach syrup","keys":["peach syrup"]},{"text":"15 ml lemon juice","keys":["lemon juice"]},{"text":"70 ml Sprite","keys":["sprite"]}],"method":"Stir pineapple juice, peach syrup and lemon juice over ice. Add Sprite just before serving."},
 {"name":"Cranberry Mint Spritz","type":"mocktails","color":"Pink-red","flavor":"Tart with a cool mint finish","alcohol":"No alcohol","glass":"350 ml tall glass","ingredients":[{"text":"70 ml cranberry juice","keys":["cranberry juice"]},{"text":"2 ml peppermint syrup","keys":["peppermint syrup"]},{"text":"10 ml lemon juice","keys":["lemon juice"]},{"text":"90 ml Sprite","keys":["sprite"]}],"method":"Stir the juices and peppermint syrup over ice. Add cold Sprite and stir gently."},
@@ -65,14 +83,33 @@
 {"name":"Strawberry Lemon Press","type":"mocktails","color":"Bright pink","flavor":"Sweet-tart","alcohol":"No alcohol","glass":"350 ml tall glass","ingredients":[{"text":"15 ml strawberry syrup","keys":["strawberry syrup"]},{"text":"20 ml lemon juice","keys":["lemon juice"]},{"text":"80 ml cold still water","keys":["still water"]},{"text":"60 ml Sprite","keys":["sprite"]}],"method":"Stir the syrup and lemon juice together. Add ice and water, then top with Sprite."},
 {"name":"Pomegranate Lemon Fizz","type":"mocktails","color":"Ruby red","flavor":"Tart and citrusy","alcohol":"No alcohol","glass":"350 ml tall glass","ingredients":[{"text":"80 ml pomegranate juice","keys":["pomegranate juice"]},{"text":"15 ml lemon juice","keys":["lemon juice"]},{"text":"80 ml Sprite","keys":["sprite"]}],"method":"Pour both juices over ice. Top with Sprite and stir gently."},
 {"name":"Raspberry Fanta Fizz","type":"mocktails","color":"Pink-orange","flavor":"Sweet and citrusy","alcohol":"No alcohol","glass":"350 ml tall glass","ingredients":[{"text":"40 ml orange juice","keys":["orange juice"]},{"text":"15 ml lemon juice","keys":["lemon juice"]},{"text":"10 ml raspberry syrup","keys":["raspberry syrup"]},{"text":"100 ml orange Fanta","keys":["fanta"]}],"method":"Stir the juices and syrup over ice. Top with cold orange Fanta."},
-{"name":"Cherry Ginger Cooler","type":"mocktails","color":"Dark red","flavor":"Fruity with a ginger finish","alcohol":"No alcohol","glass":"350 ml tall glass","ingredients":[{"text":"80 ml cherry juice","keys":["cherry juice"]},{"text":"15 ml lemon juice","keys":["lemon juice"]},{"text":"80 ml ginger ale","keys":["ginger ale"]}],"method":"Pour the juices over ice, top with ginger ale and stir gently."},
 {"name":"Grapefruit Raspberry Tonic","type":"mocktails","color":"Ruby pink","flavor":"Tart, lightly bitter and berry-forward","alcohol":"No alcohol","glass":"350 ml tall glass","ingredients":[{"text":"80 ml grapefruit juice","keys":["grapefruit juice"]},{"text":"10 ml raspberry syrup","keys":["raspberry syrup"]},{"text":"80 ml tonic water","keys":["tonic water"]}],"method":"Stir the juice and syrup over ice, then top with tonic water."},
+{"name":"Blue Citrus Cooler","type":"mocktails","color":"Bright blue","flavor":"Lemony and lightly sweet","alcohol":"No alcohol","glass":"350 ml tall glass","ingredients":[{"text":"10 ml alcohol-free blue curaçao syrup","keys":["blue curaçao"]},{"text":"20 ml lemon juice","keys":["lemon juice"]},{"text":"45 ml cold still water","keys":["still water"]},{"text":"100 ml Sprite","keys":["sprite"]}],"method":"Stir the blue curaçao syrup, lemon juice and still water over ice. Top with Sprite."},
+{"name":"Pineapple Fanta Cooler","type":"mocktails","color":"Golden orange","flavor":"Sweet, tropical and fizzy","alcohol":"No alcohol","glass":"350 ml tall glass","ingredients":[{"text":"75 ml pineapple juice","keys":["pineapple juice"]},{"text":"10 ml lemon juice","keys":["lemon juice"]},{"text":"90 ml orange Fanta","keys":["fanta"]}],"method":"Stir the juice and remaining ingredients over ice. Top with orange Fanta and stir gently."},
+{"name":"Peach Grapefruit Press","type":"mocktails","color":"Soft pink","flavor":"Tart grapefruit with a peach finish","alcohol":"No alcohol","glass":"350 ml tall glass","ingredients":[{"text":"90 ml grapefruit juice","keys":["grapefruit juice"]},{"text":"15 ml peach syrup","keys":["peach syrup"]},{"text":"60 ml cold still water","keys":["still water"]}],"method":"Stir the ingredients together and pour over fresh ice."},
+{"name":"Cherry Vanilla Fizz","type":"mocktails","color":"Burgundy","flavor":"Cherry with a soft vanilla finish","alcohol":"No alcohol","glass":"350 ml tall glass","ingredients":[{"text":"75 ml cherry juice","keys":["cherry juice"]},{"text":"5 ml vanilla syrup","keys":["vanilla syrup"]},{"text":"15 ml lemon juice","keys":["lemon juice"]},{"text":"80 ml Sprite","keys":["sprite"]}],"method":"Stir the juice and remaining ingredients over ice. Top with Sprite and stir gently."},
+{"name":"Pomegranate Mint Tonic","type":"mocktails","color":"Ruby red","flavor":"Tart and bittersweet with cool mint","alcohol":"No alcohol","glass":"350 ml tall glass","ingredients":[{"text":"75 ml pomegranate juice","keys":["pomegranate juice"]},{"text":"2 ml peppermint syrup","keys":["peppermint syrup"]},{"text":"10 ml lemon juice","keys":["lemon juice"]},{"text":"85 ml tonic water","keys":["tonic water"]}],"method":"Stir the juice and remaining ingredients over ice. Top with tonic water and stir gently."},
+{"name":"Strawberry Pineapple Press","type":"mocktails","color":"Pink gold","flavor":"Tropical strawberry with a tart finish","alcohol":"No alcohol","glass":"350 ml tall glass","ingredients":[{"text":"100 ml pineapple juice","keys":["pineapple juice"]},{"text":"10 ml strawberry syrup","keys":["strawberry syrup"]},{"text":"15 ml lemon juice","keys":["lemon juice"]},{"text":"45 ml cold still water","keys":["still water"]}],"method":"Stir the ingredients together and pour over fresh ice."},
+{"name":"Vanilla Orange Tonic","type":"mocktails","color":"Golden orange","flavor":"Orange peel bitterness and soft vanilla","alcohol":"No alcohol","glass":"350 ml tall glass","ingredients":[{"text":"75 ml orange juice","keys":["orange juice"]},{"text":"5 ml vanilla syrup","keys":["vanilla syrup"]},{"text":"10 ml lemon juice","keys":["lemon juice"]},{"text":"85 ml tonic water","keys":["tonic water"]}],"method":"Stir the juice and remaining ingredients over ice. Top with tonic water and stir gently."},
+{"name":"Cherry Almond Cooler","type":"mocktails","color":"Deep ruby","flavor":"Cherry and almond with a lemon bite","alcohol":"No alcohol","glass":"350 ml tall glass","ingredients":[{"text":"90 ml cherry juice","keys":["cherry juice"]},{"text":"10 ml orgeat (almond syrup)","keys":["orgeat"]},{"text":"15 ml lemon juice","keys":["lemon juice"]},{"text":"50 ml cold still water","keys":["still water"]}],"method":"Stir the ingredients together and pour over fresh ice."},
+{"name":"Grapefruit Mint Soda","type":"mocktails","color":"Pale pink","flavor":"Tart grapefruit and cool peppermint","alcohol":"No alcohol","glass":"350 ml tall glass","ingredients":[{"text":"85 ml grapefruit juice","keys":["grapefruit juice"]},{"text":"2 ml peppermint syrup","keys":["peppermint syrup"]},{"text":"10 ml lemon juice","keys":["lemon juice"]},{"text":"85 ml Sprite","keys":["sprite"]}],"method":"Stir the juice and remaining ingredients over ice. Top with Sprite and stir gently."},
+{"name":"Pomegranate Orange Press","type":"mocktails","color":"Deep coral","flavor":"Tart pomegranate and mellow orange","alcohol":"No alcohol","glass":"350 ml tall glass","ingredients":[{"text":"75 ml pomegranate juice","keys":["pomegranate juice"]},{"text":"75 ml orange juice","keys":["orange juice"]},{"text":"40 ml cold still water","keys":["still water"]}],"method":"Stir the ingredients together and pour over fresh ice."},
 {"name":"Pink Lemon Drop","type":"shots","color":"Pink","flavor":"Sweet and sour","alcohol":"25 ml vodka; noticeable taste","glass":"60 ml shot glass","ingredients":[{"text":"25 ml vodka","keys":["vodka"]},{"text":"10 ml lemon juice","keys":["lemon juice"]},{"text":"10 ml grenadine","keys":["grenadine"]}],"method":"Shake with ice and strain. Optional: sugar the rim."},
 {"name":"Blue Lagoon Shot","type":"shots","color":"Blue/turquoise","flavor":"Sweet, citrusy","alcohol":"20 ml vodka","glass":"60 ml shot glass","ingredients":[{"text":"20 ml vodka","keys":["vodka"]},{"text":"10 ml alcohol-free blue curaçao syrup","keys":["blue curaçao"]},{"text":"15 ml lemon juice","keys":["lemon juice"]},{"text":"5 ml vanilla syrup","keys":["vanilla syrup"]}],"method":"Shake with ice and strain."},
 {"name":"Pineapple Almond Sour","type":"shots","color":"Pale gold","flavor":"Lightly sweet and tart","alcohol":"30 ml vodka","glass":"60 ml shot glass","ingredients":[{"text":"30 ml vodka","keys":["vodka"]},{"text":"10 ml pineapple juice","keys":["pineapple juice"]},{"text":"5 ml lemon juice","keys":["lemon juice"]},{"text":"5 ml orgeat (almond syrup)","keys":["orgeat"]}],"method":"Shake with ice and strain into a shot glass."},
 {"name":"Ruby Citrus Shot","type":"shots","color":"Ruby red","flavor":"Tart","alcohol":"30 ml vodka","glass":"60 ml shot glass","ingredients":[{"text":"30 ml vodka","keys":["vodka"]},{"text":"10 ml unsweetened cranberry juice","keys":["cranberry juice"]},{"text":"5 ml orange juice","keys":["orange juice"]},{"text":"5 ml lemon juice","keys":["lemon juice"]}],"method":"Shake with ice and strain into a chilled shot glass."},
 {"name":"Mini Orange Sunrise","type":"shots","color":"Orange with a red base","flavor":"Sweet","alcohol":"0 ml or 10 ml vodka","glass":"60 ml shot glass","ingredients":[{"text":"25 ml orange juice","keys":["orange juice"]},{"text":"10 ml pineapple juice","keys":["pineapple juice"]},{"text":"5 ml grenadine","keys":["grenadine"]}],"method":"Stir the chilled juices and pour into the shot glass. Slowly add the grenadine. For the adult version, replace 10 ml of the orange juice with 10 ml vodka.","variant":{"label":"Adult option","ingredients":[{"text":"10 ml vodka","keys":["vodka"]}],"substitute":"orange juice"}},
-{"name":"Cranberry Almond Mini","type":"shots","color":"Pink-red","flavor":"Tart","alcohol":"0 ml or 10 ml vodka","glass":"60 ml shot glass","ingredients":[{"text":"25 ml unsweetened cranberry juice","keys":["cranberry juice"]},{"text":"10 ml orange juice","keys":["orange juice"]},{"text":"5 ml orgeat (almond syrup)","keys":["orgeat"]}],"method":"Shake the juices and orgeat with ice, then strain. For the adult version, replace 10 ml of the orange juice with 10 ml vodka.","variant":{"label":"Adult option","ingredients":[{"text":"10 ml vodka","keys":["vodka"]}],"substitute":"orange juice"}}
+{"name":"Cranberry Almond Mini","type":"shots","color":"Pink-red","flavor":"Tart","alcohol":"0 ml or 10 ml vodka","glass":"60 ml shot glass","ingredients":[{"text":"25 ml unsweetened cranberry juice","keys":["cranberry juice"]},{"text":"10 ml orange juice","keys":["orange juice"]},{"text":"5 ml orgeat (almond syrup)","keys":["orgeat"]}],"method":"Shake the juices and orgeat with ice, then strain. For the adult version, replace 10 ml of the orange juice with 10 ml vodka.","variant":{"label":"Adult option","ingredients":[{"text":"10 ml vodka","keys":["vodka"]}],"substitute":"orange juice"}},
+{"name":"Cherry Vanilla Shot","type":"shots","color":"Dark red","flavor":"Sweet-tart cherry with vanilla","alcohol":"25 ml vodka","glass":"60 ml shot glass","ingredients":[{"text":"25 ml vodka","keys":["vodka"]},{"text":"15 ml cherry juice","keys":["cherry juice"]},{"text":"5 ml lemon juice","keys":["lemon juice"]},{"text":"5 ml vanilla syrup","keys":["vanilla syrup"]}],"method":"Shake briefly with ice and strain into a chilled shot glass."},
+{"name":"Peach Citrus Shot","type":"shots","color":"Golden orange","flavor":"Peach with a bright citrus edge","alcohol":"25 ml vodka","glass":"60 ml shot glass","ingredients":[{"text":"25 ml vodka","keys":["vodka"]},{"text":"15 ml orange juice","keys":["orange juice"]},{"text":"5 ml peach syrup","keys":["peach syrup"]},{"text":"5 ml lemon juice","keys":["lemon juice"]}],"method":"Shake briefly with ice and strain into a chilled shot glass."},
+{"name":"Grapefruit Raspberry Shot","type":"shots","color":"Deep pink","flavor":"Tart, bittersweet and fruity","alcohol":"25 ml vodka","glass":"60 ml shot glass","ingredients":[{"text":"25 ml vodka","keys":["vodka"]},{"text":"20 ml grapefruit juice","keys":["grapefruit juice"]},{"text":"5 ml raspberry syrup","keys":["raspberry syrup"]}],"method":"Shake briefly with ice and strain into a chilled shot glass."},
+{"name":"Ruby Pomegranate Shot","type":"shots","color":"Ruby red","flavor":"Bright pomegranate with a tart finish","alcohol":"25 ml vodka","glass":"60 ml shot glass","ingredients":[{"text":"25 ml vodka","keys":["vodka"]},{"text":"20 ml pomegranate juice","keys":["pomegranate juice"]},{"text":"5 ml simple syrup","keys":["simple syrup"]}],"method":"Shake briefly with ice and strain into a chilled shot glass."},
+{"name":"Blue Pineapple Mini","type":"shots","color":"Turquoise","flavor":"Soft pineapple with a lemon bite","alcohol":"10 ml vodka","glass":"60 ml shot glass","ingredients":[{"text":"10 ml vodka","keys":["vodka"]},{"text":"25 ml pineapple juice","keys":["pineapple juice"]},{"text":"5 ml alcohol-free blue curaçao syrup","keys":["blue curaçao"]},{"text":"5 ml lemon juice","keys":["lemon juice"]}],"method":"Shake briefly with ice and strain into a chilled shot glass."},
+{"name":"Low Peach Grapefruit Shot","type":"shots","color":"Pale coral","flavor":"Sweet peach meets tart grapefruit","alcohol":"10 ml vodka","glass":"60 ml shot glass","ingredients":[{"text":"10 ml vodka","keys":["vodka"]},{"text":"25 ml grapefruit juice","keys":["grapefruit juice"]},{"text":"5 ml peach syrup","keys":["peach syrup"]},{"text":"5 ml lemon juice","keys":["lemon juice"]}],"method":"Shake briefly with ice and strain into a chilled shot glass."},
+{"name":"Strawberry Orange Mini","type":"shots","color":"Pink-orange","flavor":"Sweet strawberry and orange","alcohol":"10 ml vodka","glass":"60 ml shot glass","ingredients":[{"text":"10 ml vodka","keys":["vodka"]},{"text":"25 ml orange juice","keys":["orange juice"]},{"text":"5 ml strawberry syrup","keys":["strawberry syrup"]},{"text":"5 ml lemon juice","keys":["lemon juice"]}],"method":"Shake briefly with ice and strain into a chilled shot glass."},
+{"name":"Cherry Almond Mini","type":"shots","color":"Dark red","flavor":"Sweet-tart cherry and almond","alcohol":"No alcohol","glass":"60 ml shot glass","ingredients":[{"text":"30 ml cherry juice","keys":["cherry juice"]},{"text":"5 ml orgeat (almond syrup)","keys":["orgeat"]},{"text":"5 ml lemon juice","keys":["lemon juice"]}],"method":"Stir the chilled ingredients and pour into a shot glass."},
+{"name":"Pomegranate Orange Mini","type":"shots","color":"Deep ruby","flavor":"Tart and fruity","alcohol":"No alcohol","glass":"60 ml shot glass","ingredients":[{"text":"25 ml pomegranate juice","keys":["pomegranate juice"]},{"text":"15 ml orange juice","keys":["orange juice"]},{"text":"5 ml lemon juice","keys":["lemon juice"]}],"method":"Stir the chilled ingredients and pour into a shot glass."},
+{"name":"Pineapple Mint Mini","type":"shots","color":"Pale gold","flavor":"Tropical with a cool mint finish","alcohol":"No alcohol","glass":"60 ml shot glass","ingredients":[{"text":"35 ml pineapple juice","keys":["pineapple juice"]},{"text":"10 ml lemon juice","keys":["lemon juice"]},{"text":"2 ml peppermint syrup","keys":["peppermint syrup"]}],"method":"Stir the chilled ingredients and pour into a shot glass."}
 ]
 </script>
 <script>
@@ -80,7 +117,7 @@ const recipes = JSON.parse(document.getElementById('recipe-data').textContent);
 const pantryGroups = {
   Alcohol: ['vodka'],
   Juices: ['pineapple juice', 'orange juice', 'cranberry juice', 'pomegranate juice', 'lemon juice', 'grapefruit juice', 'cherry juice'],
-  Mixers: ['sprite', 'cola', 'still water', 'fanta', 'tonic water', 'ginger ale'],
+  Mixers: ['sprite', 'cola', 'still water', 'fanta', 'tonic water'],
   'Syrups and spices': ['blue curaçao', 'grenadine', 'orgeat', 'peach syrup', 'strawberry syrup', 'peppermint syrup', 'vanilla syrup', 'chocolate syrup', 'raspberry syrup', 'simple syrup']
 };
 const names = {sprite: 'Sprite', fanta: 'Fanta (orange)', 'simple syrup': 'Simple syrup (sugar syrup)', orgeat: 'Orgeat (almond syrup)', 'blue curaçao': 'Blue curaçao syrup'};
@@ -89,9 +126,15 @@ const labels = {all: 'All', cocktails: 'Cocktails', mocktails: 'Mocktails', shot
 const singular = {cocktails: 'Cocktail', mocktails: 'Mocktail', shots: 'Shot'};
 const storageName = 'drink-picker-v1';
 const knownItems = Object.values(pantryGroups).flat();
+const recipeNames = new Set(recipes.map(recipe => recipe.name));
 let restored = {};
 try { restored = JSON.parse(localStorage.getItem(storageName)) || {}; } catch {}
 const available = new Set(Array.isArray(restored.ingredients) ? restored.ingredients.filter(key => knownItems.includes(key)) : ['still water']);
+const savedDrinks = {
+  liked: new Set(Array.isArray(restored.liked) ? restored.liked.filter(name => recipeNames.has(name)) : []),
+  favorites: new Set(Array.isArray(restored.favorites) ? restored.favorites.filter(name => recipeNames.has(name)) : [])
+};
+let savedView = Object.hasOwn(savedDrinks, restored.savedView) ? restored.savedView : 'all';
 let mode = restored.mode === 'hide' ? 'hide' : 'dim';
 let category = 'all';
 const get = id => document.getElementById(id);
@@ -102,7 +145,10 @@ function node(tag, className, content) {
   return element;
 }
 function save() {
-  try { localStorage.setItem(storageName, JSON.stringify({ ingredients: [...available], mode })); } catch {}
+  try { localStorage.setItem(storageName, JSON.stringify({
+    ingredients: [...available], mode, savedView,
+    liked: [...savedDrinks.liked], favorites: [...savedDrinks.favorites]
+  })); } catch {}
 }
 function accent(color) {
   const value = color.toLowerCase();
@@ -142,6 +188,14 @@ for (const [type, label] of Object.entries(labels)) {
 }
 const modeButtons = [...document.querySelectorAll('[data-mode]')];
 for (const button of modeButtons) button.addEventListener('click', () => { mode = button.dataset.mode; save(); update(); });
+const savedViewButtons = [...document.querySelectorAll('[data-saved-view]')];
+for (const button of savedViewButtons) {
+  button.addEventListener('click', () => {
+    savedView = button.dataset.savedView;
+    save();
+    update();
+  });
+}
 const hasIngredient = ingredient => ingredient.keys.some(key => available.has(key));
 const missingLabel = ingredient => ingredient.keys.map(display).join(' or ');
 const cards = recipes.map((recipe, index) => {
@@ -163,6 +217,28 @@ const cards = recipes.map((recipe, index) => {
     need.hidden = !need.hidden;
     missingButton.setAttribute('aria-expanded', String(!need.hidden));
   });
+  const actions = node('div', 'card-actions');
+  const controls = [
+    ['liked', 'Like', '♡', '♥'],
+    ['favorites', 'Favorite', '☆', '★']
+  ].map(([key, label, emptyIcon, filledIcon]) => {
+    const button = node('button', 'quiet save-drink');
+    button.type = 'button';
+    button.dataset.save = key;
+    button.setAttribute('aria-label', `${label} ${recipe.name}`);
+    const icon = node('span', 'save-icon', emptyIcon);
+    icon.setAttribute('aria-hidden', 'true');
+    button.append(icon, node('span', '', label));
+    button.addEventListener('click', () => {
+      const list = savedDrinks[key];
+      if (list.has(recipe.name)) list.delete(recipe.name); else list.add(recipe.name);
+      save();
+      update();
+      if (card.hidden) savedViewButtons.find(item => item.dataset.savedView === savedView)?.focus();
+    });
+    actions.append(button);
+    return {key, button, icon, emptyIcon, filledIcon};
+  });
   const detail = node('details', 'recipe');
   const ingredientList = node('ul');
   const listItems = recipe.ingredients.map(ingredient => node('li', '', ingredient.text));
@@ -174,27 +250,35 @@ const cards = recipes.map((recipe, index) => {
     variantLine = node('p');
     detail.append(node('h4', '', 'Adult option'), variantLine);
   }
-  card.append(top, node('h3', '', recipe.name), node('p', 'flavor', recipe.flavor), node('p', 'meta', meta), need, detail);
+  card.append(top, node('h3', '', recipe.name), node('p', 'flavor', recipe.flavor), node('p', 'meta', meta), need, actions, detail);
   get('cards').append(card);
-  return {recipe, card, status, missingButton, need, listItems, variantLine};
+  return {recipe, card, status, missingButton, need, controls, listItems, variantLine};
 });
 function update() {
   for (const [key, input] of inputs) input.checked = available.has(key);
   get('ingredientCount').textContent = `${available.size} of ${knownItems.length} selected`;
   for (const button of modeButtons) button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
+  for (const button of savedViewButtons) button.setAttribute('aria-pressed', String(button.dataset.savedView === savedView));
   const counts = {all: 0, cocktails: 0, mocktails: 0, shots: 0};
   let shown = 0;
   let readyHere = 0;
   let readyTotal = 0;
-  for (const {recipe, card, status, missingButton, need, listItems, variantLine} of cards) {
+  for (const {recipe, card, status, missingButton, need, controls, listItems, variantLine} of cards) {
     const missing = recipe.ingredients.filter(ingredient => !hasIngredient(ingredient));
     const ready = missing.length === 0;
     const inCategory = category === 'all' || category === recipe.type;
     const inMode = mode === 'dim' || ready;
-    if (inMode) { counts.all++; counts[recipe.type]++; }
-    if (inMode && inCategory) shown++;
-    if (ready) { readyTotal++; if (inCategory) readyHere++; }
-    card.hidden = !(inMode && inCategory);
+    const inSavedView = savedView === 'all' || savedDrinks[savedView].has(recipe.name);
+    const visible = inMode && inSavedView;
+    if (visible) { counts.all++; counts[recipe.type]++; }
+    if (visible && inCategory) shown++;
+    if (ready) { readyTotal++; if (inCategory && inSavedView) readyHere++; }
+    card.hidden = !(visible && inCategory);
+    for (const {key, button, icon, emptyIcon, filledIcon} of controls) {
+      const selected = savedDrinks[key].has(recipe.name);
+      button.setAttribute('aria-pressed', String(selected));
+      icon.textContent = selected ? filledIcon : emptyIcon;
+    }
     card.classList.toggle('missing', !ready);
     status.hidden = !ready;
     missingButton.hidden = ready;
@@ -216,6 +300,13 @@ function update() {
   get('readyProgress').value = readyTotal;
   get('results').textContent = `${shown} ${shown === 1 ? 'drink' : 'drinks'} shown, ${readyHere} ready to make`;
   get('empty').hidden = shown > 0;
+  if (!shown) {
+    get('empty').textContent = savedView === 'all'
+      ? 'No drinks match this view. Select more ingredients or switch to Dim missing to see what you need.'
+      : savedDrinks[savedView].size === 0
+        ? `No ${savedView === 'liked' ? 'liked drinks' : 'favorites'} yet. Switch to All drinks to save a drink.`
+        : 'No saved drinks match these filters. Try All categories or switch to Dim missing.';
+  }
 }
 get('selectAll').addEventListener('click', () => { for (const key of knownItems) available.add(key); save(); update(); });
 get('clearAll').addEventListener('click', () => { available.clear(); save(); update(); });
